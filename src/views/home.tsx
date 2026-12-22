@@ -12,9 +12,10 @@ import Select, { type SelectOption } from "@/components/select";
 import type { Webring } from "@/types/webrings";
 import { webrings } from "@/data/webrings";
 import { useSearchParams } from "next/navigation";
+import { codingActivities, parseCodingActivity } from "@/functions/parseCodingActivity";
 
 const spotifyDefaultMessage = "Not listening to anything";
-const vscodeDefaultMessage = "Not coding anything";
+const codeDefaultMessage = "Not coding anything";
 const playingDefaultMessage = "Not playing anything";
 
 const formatter = new Intl.ListFormat();
@@ -40,7 +41,7 @@ export default function Home({ loading, status, onekoVariantCredits }: Props) {
 	const [spotifyTrackId, setSpotifyTrackId] = useState<string | null>(null);
 
 	const [vscodeStatus, setVscodeStatus] =
-		useState<string>(vscodeDefaultMessage);
+		useState<string>(codeDefaultMessage);
 
 	const [playingStatus, setPlayingStatus] = useState<string>(
 		playingDefaultMessage,
@@ -112,29 +113,13 @@ export default function Home({ loading, status, onekoVariantCredits }: Props) {
 
 		setCustomStatus(customStatusData?.state || null);
 
-		const vscodeData = discordActivites?.find((activity) =>
-			["Visual Studio Code", "Code"].includes(activity.name),
-		);
-
-		const workspaceRegex = /In (?<workspace>.*) - \d+ problems found/gi;
-		const fileRegex = /Working on (?<file>.*):\d+:\d+/gi;
-
-		const workspace = workspaceRegex.exec(vscodeData?.details || "")?.groups
-			?.workspace;
-		const file = fileRegex.exec(vscodeData?.state || "")?.groups?.file;
-
-		const vscodeMessage =
-			vscodeData && workspace && file
-				? `Editing ${file} in ${workspace}`
-				: vscodeDefaultMessage;
-
-		setVscodeStatus(vscodeMessage);
+		setVscodeStatus(parseCodingActivity(discordActivites) || codeDefaultMessage);
 
 		const playingData =
 			discordActivites?.filter(
 				(activity) =>
 					activity.type === discordActivityTypes.playing &&
-					!["Visual Studio Code", "Code", "IntelliJ IDEA Ultimate"].includes(
+					!codingActivities.includes(
 						activity.name,
 					),
 			) ?? [];
