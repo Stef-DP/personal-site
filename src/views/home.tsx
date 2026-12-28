@@ -288,7 +288,7 @@ export default function Home({ loading, status, onekoVariantCredits }: Props) {
 					<button
 						type="button"
 						className="mx-1 cursor-pointer"
-						onClick={selectedWebring.onNext}
+						onClick={selectedWebring.onPrev}
 					>
 						<span className="icon-[tabler--arrow-narrow-up] size-8 align-middle" />
 					</button>
@@ -313,7 +313,7 @@ export default function Home({ loading, status, onekoVariantCredits }: Props) {
 					<button
 						type="button"
 						className="mx-1 cursor-pointer pt-2"
-						onClick={selectedWebring.onPrev}
+						onClick={selectedWebring.onNext}
 					>
 						<span className="icon-[tabler--arrow-narrow-down] size-8 align-middle" />
 					</button>

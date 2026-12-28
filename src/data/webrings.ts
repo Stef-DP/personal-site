@@ -7,11 +7,11 @@ export const webrings: Webring[] = [
         iconAlt: "Horsering Webring",
         name: "HR",
         url: "https://horser.ing",
-        onNext: () => {
-            window.location.href = "https://horser.ing/next/stef";
-        },
         onPrev: () => {
             window.location.href = "https://horser.ing/prev/stef";
+        },
+        onNext: () => {
+            window.location.href = "https://horser.ing/next/stef";
         },
         onRand: () => {
             window.location.href = "https://horser.ing/rand";
